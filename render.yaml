@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: ai-financial-advisor
+    env: python  # ← Change back to python
+    plan: free
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn client_form:app
+    envVars:
+      - key: GEMINI_API_KEY
+        value: AIzaSyA1cUHNjuJSJ6fTnYYPlmzWcMBiVy_wvpg
